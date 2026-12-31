@@ -26,7 +26,7 @@ func TestAccess(t *testing.T) {
 			if err != nil {
 				t.Errorf("ParseAccess(%s) error: %v", tc.name, err)
 			}
-			if parsed != tc.a && !(tc.a == 0 && parsed == network.AccessLocal) {
+			if parsed != tc.a && (tc.a != 0 || parsed != network.AccessLocal) {
 				t.Errorf("ParseAccess(%s): expected %d, got %d", tc.name, tc.a, parsed)
 			}
 		})
@@ -66,7 +66,7 @@ func TestUnregistered(t *testing.T) {
 			if err != nil {
 				t.Errorf("ParseUnregistered(%s) error: %v", tc.name, err)
 			}
-			if parsed != tc.u && !(tc.u == 0 && parsed == network.UnregisteredNoAddress) {
+			if parsed != tc.u && (tc.u != 0 || parsed != network.UnregisteredNoAddress) {
 				t.Errorf("ParseUnregistered(%s): expected %d, got %d", tc.name, tc.u, parsed)
 			}
 		})
